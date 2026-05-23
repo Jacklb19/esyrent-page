@@ -1,0 +1,92 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  background:
+    radial-gradient(circle at top left, rgba(239, 94, 77, 0.18), transparent 30%),
+    linear-gradient(135deg, #f4f2ea 0%, #f8fafc 52%, #eef4ff 100%);
+}
+
+.sidebar {
+  padding: 2rem 1.5rem;
+  background: rgba(11, 18, 33, 0.94);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.brand-kicker {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffd9a0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.brand p {
+  margin: 0.9rem 0 0;
+  color: #c5d0e6;
+  line-height: 1.5;
+}
+
+.nav {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.nav a {
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  color: #d8e2f5;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: linear-gradient(120deg, rgba(239, 94, 77, 0.95), rgba(255, 159, 67, 0.92));
+  color: #fffaf5;
+  transform: translateX(3px);
+}
+
+.profile-card {
+  margin-top: auto;
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.profile-role {
+  margin: 0.3rem 0 1rem;
+  color: #ffd9a0;
+}
+
+.profile-card button {
+  width: 100%;
+}
+
+.content {
+  padding: 2rem;
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+}

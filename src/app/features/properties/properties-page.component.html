@@ -1,0 +1,46 @@
+<section class="entity-page">
+  <header class="page-header">
+    <div>
+      <span>Inventario</span>
+      <h2>Propiedades</h2>
+    </div>
+    <p>Consulta inmuebles, estado de ocupacion y valores de referencia.</p>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="empty-state">Cargando propiedades...</p>
+  } @else if (!properties().length) {
+    <p class="empty-state">No hay propiedades disponibles para este perfil.</p>
+  } @else {
+    <div class="card-grid">
+      @for (property of properties(); track property.id) {
+        <article class="entity-card">
+          <div class="entity-topline">
+            <span>{{ property.type }}</span>
+            <strong>{{ property.status }}</strong>
+          </div>
+          <h3>{{ property.address }}</h3>
+          <p>{{ property.description }}</p>
+          <dl>
+            <div>
+              <dt>Area</dt>
+              <dd>{{ property.areaM2 | number:'1.0-2' }} m2</dd>
+            </div>
+            <div>
+              <dt>Canon ref.</dt>
+              <dd>{{ property.referenceRentAmount }} {{ property.referenceRentCurrency }}</dd>
+            </div>
+            <div>
+              <dt>Propietario</dt>
+              <dd>{{ property.ownerName }}</dd>
+            </div>
+          </dl>
+        </article>
+      }
+    </div>
+  }
+</section>

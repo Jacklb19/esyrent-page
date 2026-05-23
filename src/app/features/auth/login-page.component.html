@@ -1,0 +1,47 @@
+<section class="auth-page">
+  <article class="hero">
+    <span>Operacion segura</span>
+    <h1>EsyRent centraliza cobros, contratos y mantenimiento sin perder control.</h1>
+    <p>
+      Inicia sesion con tu perfil para acceder solo a los recursos que realmente te corresponden.
+    </p>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <h2>Iniciar sesion</h2>
+      <p>Usa tu correo registrado y una clave valida.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Correo
+        <input type="email" formControlName="email" placeholder="correo@ejemplo.com" />
+      </label>
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small>Ingresa un correo valido.</small>
+      }
+
+      <label>
+        Contrasena
+        <input type="password" formControlName="password" placeholder="Minimo 8 caracteres" />
+      </label>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small>La contrasena debe tener al menos 8 caracteres.</small>
+      }
+
+      @if (errorMessage()) {
+        <p class="error-banner">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Ingresando...' : 'Entrar al panel' }}
+      </button>
+    </form>
+
+    <p class="footer-link">
+      Aun no tienes cuenta?
+      <a routerLink="/register">Registrate aqui</a>
+    </p>
+  </article>
+</section>

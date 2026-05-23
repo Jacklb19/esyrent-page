@@ -1,0 +1,52 @@
+<section class="entity-page">
+  <header class="page-header">
+    <div>
+      <span>Analitica</span>
+      <h2>Reportes</h2>
+    </div>
+    <p>Visualiza recaudo mensual y detalle de pagos asociados a tus inmuebles.</p>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="empty-state">Cargando reportes...</p>
+  } @else {
+    <div class="card-grid">
+      @for (item of monthlyIncome(); track item.month) {
+        <article class="panel-card">
+          <h3>{{ item.month }}</h3>
+          <p>Ingreso total: {{ item.totalIncome }} {{ item.currency }}</p>
+          <p>Moras: {{ item.totalLateFees }} {{ item.currency }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Propiedad</th>
+            <th>Arrendatario</th>
+            <th>Periodo</th>
+            <th>Pagado</th>
+            <th>Mora</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of paymentReport(); track item.contractId + item.paymentMonth) {
+            <tr>
+              <td>{{ item.propertyAddress }}</td>
+              <td>{{ item.tenantName }}</td>
+              <td>{{ item.paymentMonth }}</td>
+              <td>{{ item.paidAmount }} {{ item.currency }}</td>
+              <td>{{ item.lateFeeAmount }} {{ item.currency }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

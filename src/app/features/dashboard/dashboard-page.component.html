@@ -1,0 +1,19 @@
+<section class="page-grid">
+  <header class="hero-panel">
+    <span>Resumen</span>
+    <h2>Bienvenido, {{ currentUser()?.fullName }}</h2>
+    <p>
+      Tu perfil activo es <strong>{{ role() }}</strong>. La navegacion lateral ya filtra lo que debes ver y
+      el backend mantiene el cierre de seguridad.
+    </p>
+  </header>
+
+  <div class="stat-grid">
+    @for (card of cards(); track card.title) {
+      <article class="panel-card">
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.body }}</p>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<section class="entity-page">
+  <header class="page-header">
+    <div>
+      <span>Recaudo</span>
+      <h2>Pagos</h2>
+    </div>
+    <p>Consulta meses pagados, mora y comportamiento del recaudo.</p>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="empty-state">Cargando pagos...</p>
+  } @else if (!payments().length) {
+    <p class="empty-state">No hay pagos visibles para este perfil.</p>
+  } @else {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Contrato</th>
+            <th>Periodo</th>
+            <th>Pago</th>
+            <th>Fecha</th>
+            <th>Mora</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (payment of payments(); track payment.id) {
+            <tr>
+              <td>#{{ payment.contractId }}</td>
+              <td>{{ payment.paymentMonth }}</td>
+              <td>{{ payment.amount }} {{ payment.currency }}</td>
+              <td>{{ payment.paymentDate }}</td>
+              <td>{{ payment.lateFeeAmount ?? 0 }} {{ payment.lateFeeCurrency ?? payment.currency }}</td>
+              <td>{{ payment.status }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,80 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  align-items: stretch;
+  background:
+    radial-gradient(circle at top right, rgba(255, 209, 102, 0.45), transparent 26%),
+    radial-gradient(circle at bottom left, rgba(239, 94, 77, 0.3), transparent 24%),
+    linear-gradient(135deg, #f3efe7 0%, #fffaf4 45%, #eef3fb 100%);
+}
+
+.hero,
+.card {
+  padding: 4rem;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero span {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #b45309;
+  font-size: 0.78rem;
+}
+
+.hero h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  line-height: 0.95;
+  color: #111827;
+}
+
+.hero p {
+  max-width: 38rem;
+  color: #374151;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.card {
+  margin: auto 2rem auto 0;
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.12);
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.card-head p {
+  margin: 0.6rem 0 1.8rem;
+  color: #64748b;
+}
+
+.footer-link {
+  margin-top: 1.4rem;
+  color: #475569;
+}
+
+@media (max-width: 960px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    margin: 0 1rem 1rem;
+    padding: 2rem;
+  }
+
+  .hero {
+    padding: 2rem 1.5rem 1rem;
+  }
+}

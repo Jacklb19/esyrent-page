@@ -1,0 +1,46 @@
+<section class="entity-page">
+  <header class="page-header">
+    <div>
+      <span>Vinculos legales</span>
+      <h2>Contratos</h2>
+    </div>
+    <p>Visualiza duracion, arrendatario, estado y valores economicos.</p>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="empty-state">Cargando contratos...</p>
+  } @else if (!contracts().length) {
+    <p class="empty-state">No hay contratos visibles para este perfil.</p>
+  } @else {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Arrendatario</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Canon</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (contract of contracts(); track contract.id) {
+            <tr>
+              <td>#{{ contract.id }}</td>
+              <td>{{ contract.tenantName }}</td>
+              <td>{{ contract.startDate }}</td>
+              <td>{{ contract.endDate }}</td>
+              <td>{{ contract.monthlyRentAmount }} {{ contract.monthlyRentCurrency }}</td>
+              <td>{{ contract.status }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

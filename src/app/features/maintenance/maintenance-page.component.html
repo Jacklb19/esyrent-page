@@ -1,0 +1,46 @@
+<section class="entity-page">
+  <header class="page-header">
+    <div>
+      <span>Atencion operativa</span>
+      <h2>Mantenimientos</h2>
+    </div>
+    <p>Revisa solicitudes, urgencia y avance del trabajo registrado.</p>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="empty-state">Cargando mantenimientos...</p>
+  } @else if (!requests().length) {
+    <p class="empty-state">No hay solicitudes visibles para este perfil.</p>
+  } @else {
+    <div class="card-grid">
+      @for (request of requests(); track request.id) {
+        <article class="entity-card">
+          <div class="entity-topline">
+            <span>{{ request.category }}</span>
+            <strong>{{ request.status }}</strong>
+          </div>
+          <h3>#{{ request.id }} · Contrato {{ request.contractId }}</h3>
+          <p>{{ request.description }}</p>
+          <dl>
+            <div>
+              <dt>Urgencia</dt>
+              <dd>{{ request.urgency }}</dd>
+            </div>
+            <div>
+              <dt>Apertura</dt>
+              <dd>{{ request.openedAt }}</dd>
+            </div>
+            <div>
+              <dt>Cierre</dt>
+              <dd>{{ request.closedAt || 'Pendiente' }}</dd>
+            </div>
+          </dl>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,48 @@
+<section class="entity-page">
+  <header class="page-header">
+    <div>
+      <span>Adjuntos</span>
+      <h2>Archivos</h2>
+    </div>
+    <p>Consulta archivos asociados a una propiedad que te pertenezca.</p>
+  </header>
+
+  <form class="inline-form" [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      ID de propiedad
+      <input type="number" formControlName="propertyId" min="1" />
+    </label>
+    <button type="submit" [disabled]="isLoading()">
+      {{ isLoading() ? 'Consultando...' : 'Buscar archivos' }}
+    </button>
+  </form>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (!isLoading() && files().length) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Tamano</th>
+            <th>Subido</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (file of files(); track file.id) {
+            <tr>
+              <td>{{ file.fileName }}</td>
+              <td>{{ file.type }}</td>
+              <td>{{ file.sizeBytes }} bytes</td>
+              <td>{{ file.uploadedAt }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

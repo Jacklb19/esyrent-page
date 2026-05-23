@@ -1,0 +1,29 @@
+.page-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero-panel {
+  padding: 2rem;
+  border-radius: 1.8rem;
+  background: linear-gradient(120deg, #0f172a, #1d4ed8);
+  color: white;
+}
+
+.hero-panel span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #bfdbfe;
+}
+
+.hero-panel h2 {
+  margin: 0.7rem 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}

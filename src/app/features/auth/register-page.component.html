@@ -1,0 +1,67 @@
+<section class="register-page">
+  <article class="card">
+    <div class="card-head">
+      <span>Nuevo acceso</span>
+      <h1>Registrar cuenta</h1>
+      <p>Crea un perfil valido como propietario o arrendatario.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Nombre completo
+        <input type="text" formControlName="fullName" />
+      </label>
+
+      <label>
+        Correo electronico
+        <input type="email" formControlName="email" />
+      </label>
+
+      <label>
+        Telefono
+        <input type="tel" formControlName="phone" />
+      </label>
+
+      <label>
+        Rol
+        <select formControlName="role">
+          @for (role of roles; track role) {
+            <option [value]="role">{{ role }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Contrasena
+        <input type="password" formControlName="password" />
+      </label>
+
+      <label>
+        Confirmar contrasena
+        <input type="password" formControlName="confirmPassword" />
+      </label>
+
+      @if (form.hasError('passwordMismatch') && form.touched) {
+        <small>Las contrasenas no coinciden.</small>
+      }
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small>La contrasena debe tener al menos 8 caracteres, letras y numeros.</small>
+      }
+      @if (errorMessage()) {
+        <p class="error-banner">{{ errorMessage() }}</p>
+      }
+      @if (successMessage()) {
+        <p class="success-banner">{{ successMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    <p class="footer-link">
+      Ya tienes una cuenta?
+      <a routerLink="/login">Inicia sesion</a>
+    </p>
+  </article>
+</section>
